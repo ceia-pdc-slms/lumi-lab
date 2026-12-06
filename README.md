@@ -1,6 +1,6 @@
 # Lumi Lab
 
-Repositório público das frentes de **dados e benchmark** e **adaptação e fine-tuning** do grupo de Lucca no CEIA/UFG. Desenvolvemos e comparamos o Lumi original, o Lumi Decision e o Lumi Reasoning com dados em português e execuções reproduzíveis.
+Repositório público do PDC no CEIA/UFG para desenvolver, adaptar e avaliar o Lumi e suas variantes. Reúne benchmarks em português, receitas de treinamento e resultados reproduzíveis para contribuições de todas as equipes do projeto.
 
 ## Benchmarks
 
@@ -15,10 +15,9 @@ O [catálogo de benchmarks](benchmark/catalog/README.md) apresenta as versões p
 
 ## Comece aqui
 
-1. Leia as [entregas de novembro](docs/entregas.md) e o [planejamento completo](docs/planejamento/entregas-novembro-2026.md).
-2. Consulte as [tarefas e dependências](docs/tarefas.md) e escolha uma issue da sua frente.
-3. Combine a responsabilidade individual na issue e siga o [guia de contribuição](CONTRIBUTING.md).
-4. Feche o [contrato de avaliação](docs/contrato-avaliacao.md) com a outra frente antes de integrar implementações.
+- Para rodar ou adicionar uma avaliação, veja o [guia de benchmark](benchmark/README.md).
+- Para treinar ou adaptar uma variante, veja [treinamento](training/README.md).
+- Para contribuir, siga o [guia de contribuição](CONTRIBUTING.md) e use as issues para alinhar o trabalho.
 
 ## O que vamos comparar
 
@@ -29,22 +28,13 @@ O [catálogo de benchmarks](benchmark/catalog/README.md) apresenta as versões p
 
 Os resultados são separados por trilha, dataset, setor e tarefa. Uma variante pode suportar somente parte das tarefas: a cobertura precisa aparecer no relatório. O compromisso é implementar, executar e comparar; superar o Lumi original não é requisito.
 
-## Entregas
-
-| Marco | Dados e benchmark | Adaptação e fine-tuning |
-|---|---|---|
-| **19/11/2026** | Dataset versionado; avaliador e notebook das duas trilhas; predições e relatório do modelo pequeno e Lumi original | Lumi funcionando; pelo menos dois mecanismos de decisão comparados em desenvolvimento; pipeline de reasoning com treino curto executado |
-| **26/11/2026** | Avaliação das variantes no mesmo teste; análise comparativa; pacote reproduzível | Lumi Decision consolidado; primeiro fine-tuning de reasoning concluído; integração e artefatos disponibilizados |
-
-Versões candidatas devem chegar à integração **até 24/11**, como meta operacional para permitir avaliação antes de 26/11. Veja o [acompanhamento](docs/entregas.md).
-
 ## Como o repositório está organizado
 
 | Área | O que fica aqui |
 |---|---|
 | [`benchmark/`](benchmark/README.md) | Tudo que mede a qualidade dos modelos. Reúne os testes versionados, os dados de avaliação, o código que roda a avaliação, os perfis e os resultados. |
 | [`training/`](training/README.md) | Código, dados, configurações e testes para treinamento e adaptação de modelos. |
-| [`docs/`](docs/README.md) | Planejamento, decisões, metodologia e orientações que cruzam as duas frentes. |
+| [`docs/`](docs/README.md) | Planejamento, decisões, metodologia e orientações comuns a treinamento e avaliação. |
 
 ## Público e reproduzível
 
@@ -53,20 +43,8 @@ Versões candidatas devem chegar à integração **até 24/11**, como meta opera
 - Toda execução identifica código, checkpoint/revisão do modelo, versão dos dados, prompts, parâmetros, hardware e quantização. Consulte a [metodologia](docs/experimentos.md).
 - Binários de modelos e grandes volumes de dados ficam no Hugging Face; aqui entram seus identificadores, revisões e instruções de reprodução.
 
-## Equipes
-
-| Frente | Integrantes |
-|---|---|
-| Dados e benchmark | Ana Clara, Elisa e Henrique |
-| Adaptação e fine-tuning | Gabriel Palhares, Jolie e Mateus |
-| Coordenação e integração | Lucca |
-
-A coordenação da pesquisa de decisão é de Gabriel Palhares, conforme o planejamento. As atribuições individuais das demais tarefas são combinadas nas issues.
-
 ## Conexões com o projeto
 
 - [Fase 1 — acervo de nivelamento](https://github.com/ceia-pdc-slms/fase-1-nivelamento).
 - [Hub público do PDC](https://ceia-pdc-slms.github.io/): receberá a página Lumi e os resultados desta etapa.
 - [Código do hub](https://github.com/ceia-pdc-slms/ceia-pdc-slms.github.io): a publicação da página está organizada como tarefa, ainda não executada.
-
-Este repo é a continuidade experimental do grupo. O planejamento de novembro orienta esta entrega; materiais anteriores sobre seleção de papers continuam como contexto histórico.
