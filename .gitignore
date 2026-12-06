@@ -20,6 +20,14 @@ checkpoints/
 *.pt
 *.pth
 *.ckpt
-data/raw/
-data/cache/
-results/local/
+/benchmark/data/raw/
+/training/data/raw/
+/benchmark/data/cache/
+/training/data/cache/
+/benchmark/results/local/
+/training/runs/
+
+# Áreas locais da estrutura anterior. Não versionar ao migrar.
+/data/raw/
+/data/cache/
+/results/local/

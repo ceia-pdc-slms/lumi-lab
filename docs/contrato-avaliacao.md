@@ -4,11 +4,11 @@
 
 ## Mensagens e transporte
 
-Cada item vai em um `POST /v1/chat/completions`, com `model`, `messages`, `max_tokens`, `temperature` e `seed`. O catálogo de ferramentas é texto dentro de `messages`. A requisição v1 omite `tools`, `tool_choice`, `response_format` e controles de *thinking*. O gabarito, os metadados de curadoria e a procedência ficam no avaliador. Veja o [backend](../adapters/backends.py) e os [schemas de dados e predições](../benchmark/schemas/).
+Cada item vai em um `POST /v1/chat/completions`, com `model`, `messages`, `max_tokens`, `temperature` e `seed`. O catálogo de ferramentas é texto dentro de `messages`. A requisição v1 omite `tools`, `tool_choice`, `response_format` e controles de *thinking*. O gabarito, os metadados de curadoria e a procedência ficam no avaliador. Veja o [backend](../benchmark/runner/adapters/backends.py) e os [schemas de dados e predições](../benchmark/runner/schemas/).
 
 ### Conhecimento
 
-Uma mensagem `user` leva a instrução, uma linha em branco, `Questao: {question}`, outra linha em branco e as alternativas `A) …`, `B) …` em ordem de letra. A única mensagem enviada ao modelo nessa trilha é `user`. Estas são as instruções literais do [código de prompts](../benchmark/prompts.py).
+Uma mensagem `user` leva a instrução, uma linha em branco, `Questao: {question}`, outra linha em branco e as alternativas `A) …`, `B) …` em ordem de letra. A única mensagem enviada ao modelo nessa trilha é `user`. Estas são as instruções literais do [código de prompts](../benchmark/runner/prompts.py).
 
 ```text
 direct
@@ -18,7 +18,7 @@ cot
 Responda a questao de multipla escolha abaixo. Pode raciocinar antes, mas termine com uma linha no formato 'Resposta: X', onde X e a letra da alternativa correta.
 ```
 
-A saída canônica é `Resposta: B`, com uma letra presente nas opções do item. O avaliador preserva o texto bruto e extrai a letra com o [parser de conhecimento](../benchmark/extract.py).
+A saída canônica é `Resposta: B`, com uma letra presente nas opções do item. O avaliador preserva o texto bruto e extrai a letra com o [parser de conhecimento](../benchmark/runner/extract.py).
 
 ### Decisão sobre ferramentas
 
@@ -47,7 +47,7 @@ Exemplo sintético de ferramenta no `system` e mensagem do usuário.
 | Abstenção | `{"calls":[]}` |
 | Múltiplas chamadas | `{"calls":[{"name":"consultar_pedido","arguments":{"numero":42}},{"name":"consultar_pedido","arguments":{"numero":43}}]}` |
 
-O contrato pede um objeto JSON completo, com uma lista `calls` e uma entrada por ação. O avaliador compara nomes e argumentos com o gabarito, preservando a multiplicidade e aceitando qualquer ordem. A abstenção pede a lista explicitamente vazia. O adaptador também registra e interpreta `message.tool_calls` quando o retorno do servidor usa esse campo. A [pontuação](../benchmark/README.md#pontuação) registra separadamente validade do formato, validade dos argumentos e acerto das chamadas. As ferramentas são avaliadas sem execução.
+O contrato pede um objeto JSON completo, com uma lista `calls` e uma entrada por ação. O avaliador compara nomes e argumentos com o gabarito, preservando a multiplicidade e aceitando qualquer ordem. A abstenção pede a lista explicitamente vazia. O adaptador também registra e interpreta `message.tool_calls` quando o retorno do servidor usa esse campo. A [pontuação](../benchmark/runner/README.md#pontuação) registra separadamente validade do formato, validade dos argumentos e acerto das chamadas. As ferramentas são avaliadas sem execução.
 
 ## Chat template e geração do Lumi local
 
@@ -76,12 +76,12 @@ Para treinar o **Lumi Decision** com esse contrato, a receita precisa versionar 
 A verificação seleciona de `dev` o primeiro ID em ordem lexicográfica de cada combinação de tarefa e número de chamadas esperadas. O conjunto de três itens é fixado antes de observar as respostas.
 
 ```bash
-python3 -m benchmark.contract_check \
-  --config configs/benchmark.lumi-ollama.contract.json \
-  --out results/local/contrato-lumi-dev-repeticao
+python3 -m benchmark.runner.contract_check \
+  --config benchmark/configs/benchmark.lumi-ollama.contract.json \
+  --out benchmark/results/local/contrato-lumi-dev-repeticao
 ```
 
-O comando usa o [mesmo backend, prompts e pontuação do benchmark](../benchmark/README.md). A pasta de saída guarda requisições JSON, gabaritos em arquivo separado, predições brutas e normalizadas, pontuação por item, manifesto e métricas. Para outro servidor, preencha o [perfil de inferência](../configs/benchmark.openai.example.json) com as revisões e condições reais.
+O comando usa o [mesmo backend, prompts e pontuação do benchmark](../benchmark/runner/README.md). A pasta de saída guarda requisições JSON, gabaritos em arquivo separado, predições brutas e normalizadas, pontuação por item, manifesto e métricas. Para outro servidor, preencha o [perfil de inferência](../benchmark/configs/benchmark.openai.example.json) com as revisões e condições reais.
 
 
 | Caso em `dev` | ID | Chamadas esperadas e obtidas | Tokens de saída reportados | Resultado |
@@ -90,4 +90,4 @@ O comando usa o [mesmo backend, prompts e pontuação do benchmark](../benchmark
 | Abstenção | `bfcl_pt-irrelevance_1` | 0 / 0 | 212 | JSON válido com lista vazia |
 | Múltiplas chamadas | `bfcl_pt-parallel_11` | 2 / 2 | 226 | JSON válido, chamadas e argumentos corretos |
 
-O servidor devolveu o motivo de parada `stop` e um campo separado de raciocínio nos três itens. A evidência local está em `results/local/contrato-lumi-dev/`. Ela inclui `runtime.json` com o template reportado pelo servidor e `renderizacao-offline.jsonl` com a renderização Jinja de cada entrada para inspeção. Essa renderização foi produzida fora do servidor com os defaults do template. Os três itens verificam o contrato de decisão. A medição de desempenho usa o split de teste completo em outra execução.
+O servidor devolveu o motivo de parada `stop` e um campo separado de raciocínio nos três itens. A evidência local está em `benchmark/results/local/contrato-lumi-dev/`. Ela inclui `runtime.json` com o template reportado pelo servidor e `renderizacao-offline.jsonl` com a renderização Jinja de cada entrada para inspeção. Essa renderização foi produzida fora do servidor com os defaults do template. Os três itens verificam o contrato de decisão. A medição de desempenho usa o split de teste completo em outra execução.
