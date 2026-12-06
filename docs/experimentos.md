@@ -20,7 +20,7 @@ Registre pelo menos:
 - Tempos, memória, quantidade de tokens e falhas; unidade e método de medição.
 - Caminhos/URLs das configurações, predições brutas/normalizadas, métricas e logs úteis.
 
-[`configs/run.example.json`](../configs/run.example.json) é um modelo de registro, não uma execução. Campos nulos precisam ser preenchidos ou justificados como não aplicáveis.
+[`benchmark/configs/run.example.json`](../benchmark/configs/run.example.json) é um modelo de registro, não uma execução. Campos nulos precisam ser preenchidos ou justificados como não aplicáveis.
 
 ## Compare com clareza
 

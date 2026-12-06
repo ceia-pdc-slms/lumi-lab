@@ -6,7 +6,7 @@ from pathlib import Path
 from subprocess import CalledProcessError
 from zipfile import BadZipFile
 
-from . import baseline, data, run
+from .runner import baseline, data, run
 
 
 def main(argv=None):

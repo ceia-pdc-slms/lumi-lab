@@ -4,14 +4,14 @@ Repositório público das frentes de **dados e benchmark** e **adaptação e fin
 
 ## Benchmarks
 
-O [catálogo de benchmarks](benchmarks/README.md) apresenta as versões publicadas. O LumiBench reúne **1.000 itens versionados** em português. São 800 questões de conhecimento e 200 de decisão sobre ferramentas, com 313 itens em desenvolvimento e 687 em teste.
+O [catálogo de benchmarks](benchmark/catalog/README.md) apresenta as versões publicadas. O LumiBench reúne **1.000 itens versionados** em português. São 800 questões de conhecimento e 200 de decisão sobre ferramentas, com 313 itens em desenvolvimento e 687 em teste.
 
 | Quero | Onde começar |
 |---|---|
-| Obter os dados e conferir os splits | [LumiBench v1](benchmarks/lumibench/v1/README.md#dados-protocolo-e-resultados) |
-| Reproduzir Lumi e Qwen3 no Ollama | [Guia de reprodução](benchmarks/lumibench/v1/README.md#executar-e-comparar) |
-| Conferir números e predições | [Resultados do LumiBench](results/README.md) |
-| Integrar modelos e variantes | [Guia do avaliador](benchmark/README.md) · [Contrato de avaliação](docs/contrato-avaliacao.md) |
+| Obter os dados e conferir os splits | [LumiBench v1](benchmark/catalog/lumibench/v1/README.md#dados-protocolo-e-resultados) |
+| Reproduzir Lumi e Qwen3 no Ollama | [Guia de reprodução](benchmark/catalog/lumibench/v1/README.md#executar-e-comparar) |
+| Conferir números e predições | [Resultados do LumiBench](benchmark/results/README.md) |
+| Integrar modelos e variantes | [Guia do avaliador](benchmark/runner/README.md) · [Contrato de avaliação](docs/contrato-avaliacao.md) |
 
 ## Comece aqui
 
@@ -38,21 +38,13 @@ Os resultados são separados por trilha, dataset, setor e tarefa. Uma variante p
 
 Versões candidatas devem chegar à integração **até 24/11**, como meta operacional para permitir avaliação antes de 26/11. Veja o [acompanhamento](docs/entregas.md).
 
-## Onde cada coisa fica
+## Como o repositório está organizado
 
-| Local | Conteúdo |
+| Área | O que fica aqui |
 |---|---|
-| [`benchmarks/`](benchmarks/README.md) | Catálogo de dados, protocolos e perfis publicados |
-| [`benchmark/`](benchmark/README.md) | Carregamento, execução, pontuação e relatórios do benchmark |
-| [`adaptation/`](adaptation/README.md) | Protótipos de decisão e treinamento para reasoning |
-| [`adapters/`](adapters/README.md) | Integração das saídas dos modelos com o formato comum |
-| [`configs/`](configs/README.md) | Configurações e modelos de registro de execução |
-| [`data/`](data/README.md) | Catálogo de fontes, curadoria e referências para dados versionados |
-| [`notebooks/`](notebooks/README.md) | Demonstrações e notebooks executados das entregas |
-| [`results/`](results/README.md) | Predições, resumos, erros e referências dos experimentos |
-| [`docs/`](docs/README.md) | Planejamento, contrato, metodologia e decisões |
-
-O avaliador roda com Python e biblioteca padrão. O servidor de inferência roda à parte e sua versão, seu hardware e a revisão dos pesos e do tokenizer ficam no manifesto da execução.
+| [`benchmark/`](benchmark/README.md) | Tudo que mede a qualidade dos modelos. Reúne os testes versionados, os dados de avaliação, o código que roda a avaliação, os perfis e os resultados. |
+| [`training/`](training/README.md) | Código, dados, configurações e testes para treinamento e adaptação de modelos. |
+| [`docs/`](docs/README.md) | Planejamento, decisões, metodologia e orientações que cruzam as duas frentes. |
 
 ## Público e reproduzível
 

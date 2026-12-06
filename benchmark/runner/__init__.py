@@ -1,0 +1,1 @@
+"""Implementação do avaliador LumiBench."""

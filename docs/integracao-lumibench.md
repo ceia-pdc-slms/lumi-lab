@@ -4,9 +4,9 @@ A integração usa o recorte corrigido do LumiBench como referência de avaliaç
 
 | Origem no LumiBench | Destino no Lumi Lab |
 |---|---|
-| `data/benchmark/` e `entrega_semana1/build_manifest.json` | `benchmarks/lumibench/v1/dataset.json` fixa a revisão, os cinco arquivos canônicos, os hashes e as contagens. O importador instala o snapshot em `data/raw/`. |
-| `lumi_bench/` e `schemas/` | `benchmark/` reúne prompts, parsing, pontuação e relatórios. `adapters/` concentra as interfaces de inferência e de saída dos modelos. |
-| Configs de execução e `runs/` | `configs/` oferece um perfil sem modelo e um para servidor local. `results/local/` guarda manifest, predições, pontuação e métricas por execução. |
+| `data/benchmark/` e `entrega_semana1/build_manifest.json` | `benchmark/catalog/lumibench/v1/dataset.json` fixa a revisão, os cinco arquivos canônicos, os hashes e as contagens. O importador instala o snapshot em `benchmark/data/raw/`. |
+| `lumi_bench/` e `schemas/` | `benchmark/runner/` reúne prompts, parsing, pontuação e relatórios. `benchmark/runner/adapters/` concentra as interfaces de inferência e de saída dos modelos. |
+| Configs de execução e `runs/` | `benchmark/configs/` oferece um perfil sem modelo e um para servidor local. `benchmark/results/local/` guarda manifest, predições, pontuação e métricas por execução. |
 | Ingestão, auditoria e correções de seleção | As revisões dos artefatos upstream ficam referenciadas. A instalação do recorte usa os arquivos finais congelados. |
 | Exemplos de integração | O notebook chama a mesma CLI usada no terminal. |
 
@@ -29,7 +29,7 @@ A integração usa o recorte corrigido do LumiBench como referência de avaliaç
 ## Validação local
 
 ```bash
-python3 -m unittest discover -s tests
+python3 -m unittest discover -s benchmark/tests
 python3 -m benchmark validate
 ```
 
