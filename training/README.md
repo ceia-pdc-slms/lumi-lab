@@ -1,10 +1,11 @@
-# Adaptação e fine-tuning
+# Treinamento e adaptação
 
-Esta área é para treinar e adaptar modelos. Conforme entrarem implementações, guarde código em `src/`, receitas em `configs/`, testes do treinamento em `tests/` e fontes e preparo em [`data/`](data/README.md). Mantenha pesos e checkpoints fora do Git. A avaliação reproduzível das variantes fica em [`benchmark/`](../benchmark/README.md).
+A receita pode morar aqui ou apontar para o repositório do experimento. Não há stack, hardware ou método obrigatório. O mínimo é registrar o que foi usado e como executar de novo.
 
-- **Decision:** pelo menos duas abordagens com mecanismos distintos de obter a decisão; comparar nos mesmos exemplos de desenvolvimento e registrar a escolha. Mudar somente o texto do prompt não caracteriza dois mecanismos.
-- **Reasoning:** preparar dados em português, pipeline e treino curto até 19/11; concluir o primeiro fine-tuning até 26/11.
+| Receita | O que dá para reproduzir |
+|---|---|
+| [T6-Lumi](receitas/t6-lumi.md) | Código de treino fixado, entradas do SFT e caminho para a etapa anti-loop. A reprodução exata depende dos dados processados da rodada. |
 
-As variantes são experimentais e precisam declarar tarefas suportadas e limitações. Código e registros entram no GitHub; pesos/artefatos são publicados no Hugging Face.
+Para registrar um treino, inclua o checkpoint-base e sua revisão, os dados e o preparo, a referência imutável do código, o comando ou configuração, as versões e hardware usados, e como encontrar o artefato. Quando um item faltar, diga qual. Se o método gerar um modelo reutilizável, vincule a receita na [ficha](../modelos/README.md).
 
-Veja as [tarefas](../docs/tarefas.md), o [contrato](../docs/contrato-avaliacao.md) e a [publicação](../docs/huggingface.md). Nenhum treinamento foi executado nesta preparação.
+Use [dados de treino](data/README.md) para verificar separação dos splits. Resultados de avaliação ficam em [benchmark](../benchmark/README.md). Não use o teste para selecionar hiperparâmetros.

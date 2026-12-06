@@ -2,9 +2,9 @@
 
 ## Dados e avaliação
 
-O benchmark contém duas trilhas separadas: conhecimento por setor e decisão sobre ferramentas. Não há execução de ferramentas nesta versão. A taxonomia e o recorte implementável precisam ser registrados no contrato.
+O LumiBench v1 contém duas trilhas separadas: conhecimento por setor e decisão sobre ferramentas. Ele pontua a chamada produzida, sem executar ferramentas. Cada benchmark registra o recorte e o protocolo usados.
 
-O catálogo deve distinguir dados originalmente brasileiros de traduções, registrar revisões e licença, transformações, deduplicação e grupos relacionados. A avaliação usa o mesmo número de exemplos por dataset selecionado, com quantidade definida pelo time conforme a viabilidade.
+O catálogo deve distinguir dados originalmente brasileiros de traduções, registrar revisões e licença, transformações, deduplicação e grupos relacionados. Registre a quantidade efetivamente avaliada em cada dataset e split.
 
 Os splits são públicos. Treino ajusta os modelos; desenvolvimento orienta seleção de abordagens, prompts e calibração; teste é fixado para avaliação. Reservas de setores, categorias ou ferramentas precisam preservar grupos relacionados e ser documentadas como teste de generalização. A publicidade do teste não torna a avaliação cega nem elimina possível contaminação prévia.
 
