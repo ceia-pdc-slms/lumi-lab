@@ -10,6 +10,7 @@ Cada ficha segue o [mesmo template](_template.md). Ela identifica o artefato e a
 | [Lumi-Contexto-4B](lumi-contexto-4b.md) | Mateus Nery | Recuperação em contexto longo | GGUF no Hugging Face |
 | [Lumi-Think-4B](lumi-think-4b.md) | Mateus Nery | Raciocínio explícito | GGUF referenciado, acesso direto não reconfirmado |
 | [T6-Lumi-4B](t6-lumi-4b.md) | Gustavo Barros e João Andrade | Raciocínio em português e redução de repetições | Pesos no Hugging Face e receita externa |
+| [Lumi Agêntico (Time A)](lumi-agentico-time-a.md) | Time A do Desafio Lumi Agêntico | Tool calling no agente da VAKRA (caps 1 e 2) | Pesos no Hugging Face, repositório privado |
 | [Lumi Cold-start GRPO QLoRA](lumi-coldstart-grpo-qlora.md) | Jolie Pavan (levantamento original) | SFT seguido de GRPO | Adaptador PEFT referenciado, acesso direto não reconfirmado |
 
 ## Conversões e perfis sem novo treino
